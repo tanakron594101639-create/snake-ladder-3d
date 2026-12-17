@@ -8028,16 +8028,24 @@ class OnlineManager {
   }
 
   loadConfig() {
+    const DEFAULT_FIREBASE_URL = 'https://snake-ladder-3d-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEFAULT_PUBLIC_URL = 'https://tanakron594101639-create.github.io/snake-ladder-3d/';
     try {
       const raw = localStorage.getItem(this.cfgKey) || localStorage.getItem('snl3d_online_cfg_v23');
       const parsed = raw ? JSON.parse(raw) : {};
+      const fb = (parsed.firebaseUrl !== undefined && String(parsed.firebaseUrl).trim() !== '')
+        ? String(parsed.firebaseUrl).trim().replace(/\/+$/, '')
+        : DEFAULT_FIREBASE_URL;
+      const pub = (parsed.publicBaseUrl !== undefined && String(parsed.publicBaseUrl).trim() !== '')
+        ? String(parsed.publicBaseUrl).trim()
+        : DEFAULT_PUBLIC_URL;
       return {
-        firebaseUrl: String(parsed.firebaseUrl || '').trim().replace(/\/+$/, ''),
+        firebaseUrl: fb,
         gasUrl: String(parsed.gasUrl || '').trim(),
-        publicBaseUrl: String(parsed.publicBaseUrl || '').trim()
+        publicBaseUrl: pub
       };
     } catch (e) {
-      return { firebaseUrl: '', gasUrl: '', publicBaseUrl: '' };
+      return { firebaseUrl: DEFAULT_FIREBASE_URL, gasUrl: '', publicBaseUrl: DEFAULT_PUBLIC_URL };
     }
   }
 
